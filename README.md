@@ -37,7 +37,7 @@
 | **Reservation** | https://lumiere-nextjs-fullstack.vercel.app/en/reserve |
 | **About** | https://lumiere-nextjs-fullstack.vercel.app/en/about |
 | **Admin Dashboard** | https://lumiere-nextjs-fullstack.vercel.app/en/admin |
-| **Full Project Walkthrough** | [Phase 1 → Phase 15](https://lumiere-nextjs-fullstack.vercel.app/portfolio/phase-15-order-tracking.html) |
+| **Full Project Walkthrough** | [Phase 1 → Phase 22](https://lumiere-nextjs-fullstack.vercel.app/portfolio/phase-15-order-tracking.html) |
 
 > **Languages:** All pages work under `/ar`, `/en`, `/fr`, `/de`, `/es`, `/it`, `/zh` prefixes. Arabic is RTL; the rest are LTR.
 
