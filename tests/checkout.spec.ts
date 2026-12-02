@@ -32,7 +32,7 @@ test.describe('Customer Checkout Flow', () => {
     await expect(page.locator('textarea[name="deliveryAddress"]')).not.toBeVisible();
 
     // 7. Select Cash Payment
-    const cashBtn = page.getByRole('button', { name: /pay by cash/i });
+    const cashBtn = page.getByRole('button', { name: /cash on delivery/i });
     await cashBtn.click();
 
     // 8. Submit the Order
@@ -40,8 +40,9 @@ test.describe('Customer Checkout Flow', () => {
     await payNowBtn.click();
 
     // 9. Verify we land on the Success Page
-    // We wait for the text instead of the URL to account for Next.js dev compilation time
-    await expect(page.getByText(/Payment Successful!/i)).toBeVisible({ timeout: 30000 });
+    await expect(
+    page.getByRole('heading', { name: /payment successful!/i })
+    ).toBeVisible({ timeout: 30000 });
   });
 
 });
