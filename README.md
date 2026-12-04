@@ -260,7 +260,7 @@ Open http://localhost:3000 in your browser.
 For portfolio review, use this account to explore the full admin dashboard:
 
 - **Email:** `demo@lumiere.com`
-- **Password:** `Demo2026!`
+- **Password:** Please ask for it!
 
 > ⚠️ **Demo mode:** This account is provided for portfolio review only. All changes are automatically reset every 6 hours to preserve the demo experience. The production admin account is not published.
 
