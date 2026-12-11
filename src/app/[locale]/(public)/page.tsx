@@ -28,14 +28,14 @@ export default async function HomePage({
 
   // Translate category names to the current locale
   const featuredItems = featuredItemsRaw.map((item) => ({
-    ...item,
-    name: getLocalizedName(item.name, item.nameEn, locale),
-    description: item.description
+    ...item, // <-- This keeps the raw Arabic/English names for the Cart
+    displayName: getLocalizedName(item.name, item.nameEn, locale),
+    displayDescription: item.description
       ? getLocalizedName(item.description, item.descriptionEn, locale)
       : null,
     category: {
       ...item.category,
-      name: getLocalizedName(
+      displayName: getLocalizedName(
         item.category.name,
         item.category.nameEn,
         locale
