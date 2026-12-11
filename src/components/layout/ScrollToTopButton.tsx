@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useCartStore } from "@/store/useCartStore";
 
 // ═══════════════════════════════════════════════════
 // ⬆️ ScrollToTopButton
@@ -15,6 +16,7 @@ const SHOW_AFTER_PX = 400;
 
 export function ScrollToTopButton() {
   const t = useTranslations("UI");
+  const isCartOpen = useCartStore((s) => s.isOpen);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -31,6 +33,8 @@ export function ScrollToTopButton() {
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  if (isCartOpen) return null;
 
   return (
     <button

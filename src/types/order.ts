@@ -12,6 +12,7 @@ export type OrderStatus =
 export type CartItem = {
   menuItemId: string;
   name: string;
+  nameEn: string | null;
   price: number;
   imageUrl: string | null;
   quantity: number;

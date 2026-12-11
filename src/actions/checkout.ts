@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { createCheckoutSchema } from "@/lib/validations/order";
 import { getTranslations } from "next-intl/server";
 import type { CartItem } from "@/types/order";
+import { getLocalizedName } from "@/lib/utils/locale";
 import { sendOrderConfirmation } from "@/lib/email/send"; 
 import { headers } from "next/headers"; // <--- Add
 import { rateLimiter, getClientIp } from "@/lib/rate-limit"; // <--- Add// <--- Add this
@@ -15,7 +16,8 @@ export type CheckoutResult =
 
 export async function createPendingOrder(
   input: unknown,
-  cartItems: CartItem[]
+  cartItems: CartItem[],
+  locale: string
 ): Promise<CheckoutResult> {
   // 1. Rate Limit Check
   const headersList = await headers();
@@ -63,9 +65,15 @@ export async function createPendingOrder(
     // 2. Validate stock and calculate total securely
     for (const item of cartItems) {
       const dbItem = dbItems.find((db) => db.id === item.menuItemId);
-      if (!dbItem) throw new Error(`Item ${item.name} no longer exists`);
+      if (!dbItem)
+        throw new Error(
+          `Item ${getLocalizedName(item.name, item.nameEn, locale)} no longer exists`
+        );
       if (dbItem.stock < item.quantity) {
-        return { success: false, error: `Not enough stock for ${dbItem.name}` };
+        return {
+          success: false,
+          error: `Not enough stock for ${getLocalizedName(dbItem.name, dbItem.nameEn, locale)}`,
+        };
       }
 
       totalAmount += dbItem.price * item.quantity;
@@ -105,7 +113,9 @@ export async function createPendingOrder(
           items: orderItemsData.map((i) => {
             const dbItem = dbItems.find((db) => db.id === i.menuItemId);
             return {
-              name: dbItem?.nameEn || dbItem?.name || "Item",
+              name: dbItem
+                ? getLocalizedName(dbItem.name, dbItem.nameEn, locale)
+                : "Item",
               quantity: i.quantity,
               priceAtOrder: i.priceAtOrder,
             };
@@ -113,7 +123,7 @@ export async function createPendingOrder(
           totalAmount: order.totalAmount,
           deliveryAddress: order.deliveryAddress,
           tableNumber: order.tableNumber,
-          locale: "en", // Default or pass from frontend if needed
+          locale,
         });
       } catch (emailErr) {
         console.error("[Cash Order Email Failed]", emailErr);

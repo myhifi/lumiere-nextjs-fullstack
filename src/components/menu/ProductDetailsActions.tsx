@@ -12,6 +12,7 @@ export function ProductDetailsActions({ item }: { item: MenuItem }) {
     addItem({
       menuItemId: item.id,
       name: item.name,
+      nameEn: item.nameEn,
       price: item.price,
       imageUrl: item.imageUrl,
       quantity: quantity,

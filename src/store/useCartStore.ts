@@ -66,7 +66,26 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: "lumiere-cart-storage", // Key in localStorage
-            partialize: (state) => ({ items: state.items, tableNumber: state.tableNumber }),
+      version: 2,
+      partialize: (state) => ({ items: state.items, tableNumber: state.tableNumber }),
+      migrate: (persistedState, version) => {
+        if (version < 2) {
+          let tableNumber: string | null = null;
+          if (
+            typeof persistedState === "object" &&
+            persistedState !== null &&
+            "tableNumber" in persistedState &&
+            (typeof persistedState.tableNumber === "string" ||
+              persistedState.tableNumber === null)
+          ) {
+            tableNumber = persistedState.tableNumber;
+          }
+
+          return { items: [], tableNumber };
+        }
+
+        return persistedState;
+      },
     }
   )
 );

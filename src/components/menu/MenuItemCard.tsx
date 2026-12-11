@@ -7,14 +7,18 @@ type MenuItemCardProps = {
   item: {
     id: string;
     name: string;
+    nameEn: string | null;
     slug: string;
     description: string | null;
+    descriptionEn: string | null;
+    displayName: string;
+    displayDescription: string | null;
     price: number;
     imageUrl: string | null;
     isFeatured: boolean;
     isAvailable: boolean;
-    stock: number; // NEW
-    category: { name: string };
+    stock: number;
+    category: { displayName: string };
   };
   priority?: boolean;
 };
@@ -33,7 +37,7 @@ export async function MenuItemCard({
         {item.imageUrl ? (
           <Image
             src={item.imageUrl}
-            alt={item.name}
+            alt={item.displayName}
             fill
             priority={priority}
             sizes="(max-width: 768px) 100vw, 33vw"
@@ -54,16 +58,16 @@ export async function MenuItemCard({
       {/* Content */}
       <div className="p-5 flex flex-col flex-1">
         <span className="text-xs text-accent-dark font-medium mb-1">
-          {item.category.name}
+          {item.category.displayName}
         </span>
         <Link href={`/menu/${item.slug}`}>
           <h3 className="text-lg font-bold mb-2 group-hover:text-accent transition-colors">
-            {item.name}
+            {item.displayName}
           </h3>
         </Link>
-        {item.description && (
+        {item.displayDescription && (
           <p className="text-sm text-muted leading-relaxed line-clamp-2 mb-4">
-            {item.description}
+            {item.displayDescription}
           </p>
         )}
         

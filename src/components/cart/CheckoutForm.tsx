@@ -53,7 +53,7 @@ export function CheckoutForm() {
         tableNumber: tableNumber || undefined,
         paymentMethod: paymentMethod,
       };
-      const result = await createPendingOrder(payload, items);
+      const result = await createPendingOrder(payload, items, locale);
 
       if (!result.success) {
         setError(result.error);

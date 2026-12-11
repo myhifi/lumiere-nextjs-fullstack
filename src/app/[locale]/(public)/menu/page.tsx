@@ -73,13 +73,13 @@ export default async function MenuPage({
 
   const items = itemsRaw.map((item) => ({
     ...item,
-    name: getLocalizedName(item.name, item.nameEn, locale),
-    description: item.description
+    displayName: getLocalizedName(item.name, item.nameEn, locale),
+    displayDescription: item.description
       ? getLocalizedName(item.description, item.descriptionEn, locale)
       : null,
     category: {
       ...item.category,
-      name: getLocalizedName(
+      displayName: getLocalizedName(
         item.category.name,
         item.category.nameEn,
         locale

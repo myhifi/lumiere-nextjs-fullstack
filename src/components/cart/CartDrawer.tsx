@@ -4,10 +4,12 @@ import { useCartStore } from "@/store/useCartStore";
 import { X, Plus, Minus, Trash2, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { getLocalizedName } from "@/lib/utils/locale";
 
 export function CartDrawer() {
   const t = useTranslations("Cart");
+  const locale = useLocale();
   const { items, isOpen, toggleCart, updateQuantity, removeItem, getTotal } = useCartStore();
 
   if (!isOpen) return null;
@@ -38,40 +40,43 @@ export function CartDrawer() {
           {items.length === 0 ? (
             <div className="text-center text-muted mt-10">{t("empty")}</div>
           ) : (
-            items.map((item) => (
-              <div key={item.menuItemId} className="flex gap-4 bg-background p-3 rounded-xl border border-border">
-                <div className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0">
-                  {item.imageUrl && (
-                    <Image 
-                      src={item.imageUrl} 
-                      alt={item.name} 
-                      fill 
-                      sizes="80px"
-                      className="object-cover" 
-                    />
-                  )}
-                </div>
-                <div className="flex-1 flex flex-col">
-                  <span className="font-bold text-sm line-clamp-1">{item.name}</span>
-                  <span className="text-accent-dark font-medium text-sm mt-1">{item.price} AED</span>
-                  
-                  <div className="flex items-center justify-between mt-auto">
-                    <div className="flex items-center gap-3 bg-card border border-border rounded-lg px-2 py-1">
-                      <button onClick={() => updateQuantity(item.menuItemId, item.quantity - 1)} className="p-1 hover:text-accent">
-                        <Minus className="w-3 h-3" />
-                      </button>
-                      <span className="text-sm font-medium w-4 text-center">{item.quantity}</span>
-                      <button onClick={() => updateQuantity(item.menuItemId, item.quantity + 1)} className="p-1 hover:text-accent">
-                        <Plus className="w-3 h-3" />
+            items.map((item) => {
+              const displayName = getLocalizedName(item.name, item.nameEn, locale);
+              return (
+                <div key={item.menuItemId} className="flex gap-4 bg-background p-3 rounded-xl border border-border">
+                  <div className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0">
+                    {item.imageUrl && (
+                      <Image
+                        src={item.imageUrl}
+                        alt={displayName}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="flex-1 flex flex-col">
+                    <span className="font-bold text-sm line-clamp-1">{displayName}</span>
+                    <span className="text-accent-dark font-medium text-sm mt-1">{item.price} AED</span>
+
+                    <div className="flex items-center justify-between mt-auto">
+                      <div className="flex items-center gap-3 bg-card border border-border rounded-lg px-2 py-1">
+                        <button onClick={() => updateQuantity(item.menuItemId, item.quantity - 1)} className="p-1 hover:text-accent">
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <span className="text-sm font-medium w-4 text-center">{item.quantity}</span>
+                        <button onClick={() => updateQuantity(item.menuItemId, item.quantity + 1)} className="p-1 hover:text-accent">
+                          <Plus className="w-3 h-3" />
+                        </button>
+                      </div>
+                      <button onClick={() => removeItem(item.menuItemId)} className="p-2 text-red-500 hover:bg-red-50 rounded-lg">
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
-                    <button onClick={() => removeItem(item.menuItemId)} className="p-2 text-red-500 hover:bg-red-50 rounded-lg">
-                      <Trash2 className="w-4 h-4" />
-                    </button>
                   </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
 

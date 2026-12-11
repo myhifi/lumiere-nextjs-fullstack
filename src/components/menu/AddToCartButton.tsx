@@ -6,7 +6,7 @@ import { useCartStore } from "@/store/useCartStore";
 import type { MenuItem } from "@prisma/client";
 
 type Props = {
-  item: Pick<MenuItem, "id" | "name" | "price" | "imageUrl" | "isAvailable" | "stock">;
+  item: Pick<MenuItem, "id" | "name" | "nameEn" | "price" | "imageUrl" | "isAvailable" | "stock">;
   className?: string;
   showText?: boolean;
 };
@@ -19,6 +19,7 @@ export function AddToCartButton({ item, className = "", showText = true }: Props
     addItem({
       menuItemId: item.id,
       name: item.name,
+      nameEn: item.nameEn,
       price: item.price,
       imageUrl: item.imageUrl,
       quantity: 1,
