@@ -371,7 +371,9 @@ All scripts print pass/fail for each scenario and exit with a non-zero code on f
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+**All Rights Reserved © 2026 Mohamed Yehia (`myhifi`).**
+
+This repository is made publicly available strictly for **portfolio review, demonstration, and personal educational reference**. You may not copy, modify, distribute, sublicense, or use this codebase—in whole or in part—for any commercial or production purpose without prior written permission and a commercial license from the author.
 
 ---
 
