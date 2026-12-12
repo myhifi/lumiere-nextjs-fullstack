@@ -78,11 +78,25 @@ export async function getAiSettings(): Promise<AiSettings> {
       ? savedModel
       : DEFAULT_MODELS[provider];
 
+  // Self-healing: Check if the stored key can actually be decrypted
+  const encryptedKey = map.get(SETTING_KEYS.apiKey);
+  let hasApiKey = false;
+  if (encryptedKey) {
+    try {
+      decrypt(encryptedKey);
+      hasApiKey = true;
+    } catch {
+      // If decryption fails (e.g., ENCRYPTION_KEY changed), treat it as missing
+      console.warn("[getAiSettings] Stored API key could not be decrypted. It may need to be re-entered.");
+      hasApiKey = false;
+    }
+  }
+
   return {
     provider,
     model,
     enabled: map.get(SETTING_KEYS.enabled) === "true",
-    hasApiKey: Boolean(map.get(SETTING_KEYS.apiKey)),
+    hasApiKey,
     availableModels: AVAILABLE_MODELS,
   };
 }
@@ -142,15 +156,19 @@ export async function saveAiSettings(input: {
   ];
 
   if (apiKey) {
-    const encrypted = encrypt(apiKey);
-
-    operations.push(
-      prisma.setting.upsert({
-        where: { key: SETTING_KEYS.apiKey },
-        create: { key: SETTING_KEYS.apiKey, value: encrypted },
-        update: { value: encrypted },
-      })
-    );
+    try {
+      const encrypted = encrypt(apiKey);
+      operations.push(
+        prisma.setting.upsert({
+          where: { key: SETTING_KEYS.apiKey },
+          create: { key: SETTING_KEYS.apiKey, value: encrypted },
+          update: { value: encrypted },
+        })
+      );
+    } catch (error) {
+      console.error("[saveAiSettings] Encryption failed.", error);
+      throw new Error("ENCRYPTION_KEY_MISSING");
+    }
   }
 
   await prisma.$transaction(operations);

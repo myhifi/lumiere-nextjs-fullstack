@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     const apiKey = await getDecryptedAiApiKey();
     if (!apiKey) {
       return Response.json(
-        { error: "Stored API key could not be decrypted" },
+        { error: "Stored API key is invalid. Please go to Settings and re-enter your AI API key." },
         { status: 400 }
       );
     }

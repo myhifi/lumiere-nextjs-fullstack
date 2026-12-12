@@ -197,6 +197,12 @@ export async function updateAiSettings(
     return { success: true, value: "ok" };
   } catch (error) {
     console.error("[updateAiSettings]", error);
+    if (error instanceof Error && error.message === "ENCRYPTION_KEY_MISSING") {
+      return { 
+        success: false, 
+        error: "Server configuration error: ENCRYPTION_KEY is missing or invalid. Please check your Vercel Environment Variables." 
+      };
+    }
     return { success: false, error: await tError("unexpected") };
   }
 }
