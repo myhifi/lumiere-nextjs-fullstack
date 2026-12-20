@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -51,9 +52,19 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="text-2xl font-bold text-accent hover:text-accent-dark transition-colors whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 text-2xl font-bold text-accent hover:text-accent-dark transition-colors whitespace-nowrap shrink-0"
           >
-            Lumière
+            <span className="w-9 h-9 rounded-full overflow-hidden border border-accent/60 bg-accent-light/40 shrink-0 flex items-center justify-center">
+              <Image
+                src="/images/LumiereLogo.jpeg"
+                alt="Lumière"
+                width={36}
+                height={36}
+                unoptimized
+                className="w-full h-full object-cover scale-110"
+              />
+            </span>
+            <span>Lumière</span>
           </Link>
 
           {/* Right cluster */}

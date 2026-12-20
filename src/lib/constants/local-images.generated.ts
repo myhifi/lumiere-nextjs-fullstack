@@ -11,6 +11,7 @@
 // Do not commit manual changes to this file — they will be overwritten.
 
 export const LOCAL_IMAGES = [
+  "/images/LumiereLogo.jpeg",
   "/images/basbousaWithCream.jpg",
 ] as const;
 

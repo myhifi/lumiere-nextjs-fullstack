@@ -12,6 +12,9 @@ export default defineConfig({
   datasource: {
     // استخدام process.env مع قيمة احتياطية وهمية
     // يمنع فشل prisma generate في بيئات CI بدون DATABASE_URL حقيقي
-    url: process.env.DATABASE_URL ?? "postgresql://placeholder:placeholder@localhost:5432/placeholder",
+    url:
+      process.env.DIRECT_URL ??
+      process.env.DATABASE_URL ??
+      "postgresql://placeholder:placeholder@localhost:5432/placeholder",
   },
 });
