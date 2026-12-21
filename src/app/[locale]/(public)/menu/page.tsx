@@ -4,13 +4,16 @@ import { TableDetector } from "@/components/menu/TableDetector";
 import { prisma } from "@/lib/prisma";
 import { MenuItemCard } from "@/components/menu/MenuItemCard";
 import { CategoryFilter } from "@/components/menu/CategoryFilter";
+import { MenuSearch } from "@/components/menu/MenuSearch";
+import { ResetMenuFilters } from "@/components/menu/ResetMenuFilters";
 import { getLocalizedName } from "@/lib/utils/locale";
+import { matchesSearch } from "@/lib/utils/search";
 
 export const dynamic = "force-dynamic";
 
 type MenuPageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; q?: string }>;
 };
 
 // ═══════════════════════════════════════════════════
@@ -43,8 +46,10 @@ export default async function MenuPage({
   searchParams,
 }: MenuPageProps) {
   const { locale } = await params;
-  const { category } = await searchParams;
+  const { category, q } = await searchParams;
   const t = await getTranslations("Menu");
+
+  const searchQuery = q?.trim() ?? "";
 
   // Fetch categories + items in parallel
   const [categoriesRaw, itemsRaw] = await Promise.all([
@@ -64,6 +69,11 @@ export default async function MenuPage({
     }),
   ]);
 
+  // Bilingual search across Arabic + English fields
+  const filteredItemsRaw = searchQuery
+    ? itemsRaw.filter((item) => matchesSearch(item, searchQuery))
+    : itemsRaw;
+
   // Translate category names to the current locale
   const categories = categoriesRaw.map((cat) => ({
     id: cat.id,
@@ -71,7 +81,7 @@ export default async function MenuPage({
     slug: cat.slug,
   }));
 
-  const items = itemsRaw.map((item) => ({
+  const items = filteredItemsRaw.map((item) => ({
     ...item,
     displayName: getLocalizedName(item.name, item.nameEn, locale),
     displayDescription: item.description
@@ -87,6 +97,8 @@ export default async function MenuPage({
     },
   }));
 
+  const hasActiveFilters = Boolean(searchQuery || category);
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
       <TableDetector />
@@ -100,12 +112,24 @@ export default async function MenuPage({
         <p className="text-muted max-w-xl mx-auto">{t("subtitle")}</p>
       </div>
 
+      {/* Bilingual search bar */}
+      <MenuSearch
+        placeholder={t("searchPlaceholder")}
+        ariaLabel={t("searchAriaLabel")}
+        clearLabel={t("clearSearch")}
+      />
+
       {/* Filter buttons */}
       <CategoryFilter categories={categories} allLabel={t("all")} />
 
       {/* Items grid */}
       {items.length === 0 ? (
-        <p className="text-center text-muted py-16">{t("empty")}</p>
+        <div className="text-center py-16">
+          <p className="text-muted mb-4">
+            {hasActiveFilters ? t("noResults") : t("empty")}
+          </p>
+          {hasActiveFilters && <ResetMenuFilters label={t("clearFilters")} />}
+        </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((item, index) => (
