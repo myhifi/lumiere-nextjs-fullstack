@@ -111,8 +111,7 @@ export const menuItems = [
     price: 60,
     isFeatured: false,
     categorySlug: "desserts",
-    imageUrl:
-      "https://images.unsplash.com/photo-1587241321921-91a834d6d191?w=800&h=600&fit=crop&q=80",
+    imageUrl: "/images/basbousaWithCream.jpg",
   },
 
   // ─── مشروبات / Beverages ───
