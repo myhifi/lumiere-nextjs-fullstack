@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 export default function RootNotFound() {
   return (
@@ -11,7 +12,7 @@ export default function RootNotFound() {
         <title>Page Not Found · Lumière</title>
         <meta name="robots" content="noindex, nofollow" />
         <style>{`
-          :root { --bg: #faf7f2; --fg: #1a1a1a; --accent: #c9a961; --accent-dark: #a88847; --muted: #6b6b6b; }
+          :root { --bg: #faf7f2; --fg: #1a1a1a; --accent: #c9a961; --accent-dark: #a88847; --accent-light: #f5ecd9; --muted: #6b6b6b; }
           * { box-sizing: border-box; margin: 0; padding: 0; }
           body {
             font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
@@ -21,11 +22,21 @@ export default function RootNotFound() {
           }
           .container { max-width: 32rem; width: 100%; text-align: center; }
           .logo {
-            display: inline-block; font-size: 1.875rem; font-weight: 700;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+            font-size: 1.875rem; font-weight: 700;
             color: var(--accent); text-decoration: none;
             margin-bottom: 2.5rem; letter-spacing: 1px; transition: color .15s;
           }
           .logo:hover { color: var(--accent-dark); }
+          .logo-mark {
+            width: 3rem; height: 3rem; border-radius: 9999px; overflow: hidden;
+            border: 1px solid rgba(201,169,97,0.6); background: var(--accent-light);
+            display: inline-flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+          }
+          .logo-mark .logo-img {
+            width: 100%; height: 100%; object-fit: cover; transform: scale(1.1);
+          }
           .code {
             font-size: 5rem; font-weight: 700; color: rgba(201,169,97,0.3);
             line-height: 1; margin-bottom: 1rem;
@@ -74,7 +85,17 @@ export default function RootNotFound() {
       <body>
         <div className="container">
           <Link href="/" className="logo">
-            Lumière
+            <span className="logo-mark">
+              <Image
+                src="/images/LumiereLogo.jpeg"
+                alt="Lumière"
+                width={48}
+                height={48}
+                unoptimized
+                className="logo-img"
+              />
+            </span>
+            <span>Lumière</span>
           </Link>
 
           <div className="code">404</div>
