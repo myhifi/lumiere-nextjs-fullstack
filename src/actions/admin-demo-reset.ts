@@ -68,7 +68,7 @@ export async function resetDemoData(): Promise<ResetResult> {
       for (const table of tables) {
         await tx.table.create({ data: table });
       }
-    });
+    }, { timeout: 15000 });
 
     // Log the reset (audit_logs was just cleared, so this is the first entry)
     await logAction({

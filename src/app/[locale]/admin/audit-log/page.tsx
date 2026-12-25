@@ -15,6 +15,8 @@ type PageProps = {
   }>;
 };
 
+export const maxDuration = 60;
+
 const PAGE_SIZE = 30;
 
 export default async function AuditLogPage({
