@@ -16,6 +16,34 @@ export async function createAnnouncement(input: unknown): Promise<ActionResult> 
     return { success: false, error: "Unauthorized" };
   }
 
+  // Resolve the user from DB — a stale JWT after a demo reset / re-seed
+  // may hold an old user.id that no longer exists in `users` (FK P2003).
+  const userConditions: Array<{ id?: string; email?: string }> = [];
+  if (session.user.id) userConditions.push({ id: session.user.id });
+  if (session.user.email) userConditions.push({ email: session.user.email });
+
+  const dbUser =
+    userConditions.length > 0
+      ? await prisma.user.findFirst({
+          where: {
+            OR: userConditions,
+            isActive: true,
+          },
+          select: { id: true, name: true, role: true },
+        })
+      : null;
+
+  if (!dbUser) {
+    return {
+      success: false,
+      error: "Your session is outdated. Please sign out and sign in again.",
+    };
+  }
+
+  if (dbUser.role !== "ADMIN" && dbUser.role !== "STAFF") {
+    return { success: false, error: "Unauthorized" };
+  }
+
   const tValidation = await getTranslations("Errors.validation");
   const schema = createAnnouncementSchema((key) =>
     tValidation(key as Parameters<typeof tValidation>[0])
@@ -36,15 +64,15 @@ export async function createAnnouncement(input: unknown): Promise<ActionResult> 
         type,
         isActive,
         expiresAt: expiresAt ? new Date(expiresAt) : null,
-        createdById: session.user.id!,
+        createdById: dbUser.id,
       },
     });
 
     await logAction({
-      userId: session.user.id,
-      userName: session.user.name || "Unknown",
+      userId: dbUser.id,
+      userName: dbUser.name || session.user.name || "Unknown",
       action: "CREATE",
-      entity: "Announcement", // Update your AuditEntity type to include "Announcement"
+      entity: "Announcement",
       entityId: announcement.id,
       entityName: announcement.title || announcement.message.slice(0, 20),
       severity: "info",
