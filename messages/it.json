@@ -665,7 +665,13 @@
       "entityReview": "Recensione",
       "noChanges": "Nessuna modifica rilevata",
       "entitySetting": "Impostazione",
-      "entityOrder": "Ordine"
+      "entityOrder": "Ordine",
+      "resetDemoTitle": "Ripristina dati demo",
+      "resetDemoDesc": "Ripristina categorie, piatti e tavoli predefiniti e cancella l'attività demo (ordini, prenotazioni, recensioni, annunci, log di audit). Gli account utente vengono mantenuti.",
+      "resetDemoButton": "Ripristina dati demo",
+      "resetDemoConfirm": "Ripristinare tutti i dati demo? Verranno eliminati ordini, prenotazioni, recensioni, annunci e log di audit correnti e verranno ripristinati menu, categorie e tavoli predefiniti. Gli account utente verranno mantenuti.",
+      "resetDemoSuccess": "Dati demo ripristinati con successo.",
+      "resetDemoError": "Impossibile ripristinare i dati demo. Controlla i log del server."
     },
     "aiCopilot": {
   "title": "Copilota IA",
@@ -762,7 +768,7 @@
     },
     "demoBanner": {
       "title": "Modalità Demo",
-      "message": "Stai esplorando un account demo. Tutte le modifiche (aggiunta, modifica, eliminazione) vengono ripristinate automaticamente ogni 6 ore per preservare l'esperienza di prova."
+      "message": "Stai esplorando un account demo. Le modifiche possono essere ripristinate dall'amministratore principale per mantenere la demo pulita."
     }
   },
   "Help": {

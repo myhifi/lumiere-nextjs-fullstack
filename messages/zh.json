@@ -665,7 +665,13 @@
 "entityReview": "评价",
 "noChanges": "未检测到变更",
 "entitySetting": "系统设置",
-"entityOrder": "订单"
+"entityOrder": "订单",
+"resetDemoTitle": "重置演示数据",
+"resetDemoDesc": "恢复默认分类、菜品和桌位，并清除演示活动记录（订单、预订、评价、公告、审计日志）。用户账户将保留不变。",
+"resetDemoButton": "重置演示数据",
+"resetDemoConfirm": "确定重置所有演示数据吗？当前订单、预订、评价、公告和审计日志将被删除，默认菜单、分类和桌位将被恢复。用户账户将保留。",
+"resetDemoSuccess": "演示数据重置成功。",
+"resetDemoError": "重置演示数据失败，请检查服务器日志。"
 },
 "aiCopilot": {
   "title": "AI 副驾驶",
@@ -762,7 +768,7 @@
 },
 "demoBanner": {
 "title": "演示模式",
-"message": "您目前正以演示账号进行浏览。所有变更（添加、编辑、删除）均会在每 6 小时后自动重置，以保障演示体验。"
+"message": "您目前正以演示账号进行浏览。主管理员可能会重置您的更改，以保持演示环境整洁。"
 }
 },
 "Help": {

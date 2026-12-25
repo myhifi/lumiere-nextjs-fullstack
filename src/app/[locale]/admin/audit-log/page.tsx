@@ -1,7 +1,9 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { Link } from "@/i18n/navigation";
 import { AuditLogCard } from "@/components/admin/AuditLogCard";
+import { ResetDemoButton } from "@/components/admin/ResetDemoButton";
 import { EmptyState } from "@/components/ui/EmptyState";
 
 type PageProps = {
@@ -21,6 +23,11 @@ export default async function AuditLogPage({
 }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+
+  const session = await auth();
+  const isPrimaryAdmin =
+    session?.user?.role === "ADMIN" &&
+    session.user.email?.toLowerCase() === "admin@lumiere.com";
 
   const { severity, entity, page } = await searchParams;
   const currentPage = Math.max(1, parseInt(page ?? "1", 10) || 1);
@@ -82,6 +89,17 @@ export default async function AuditLogPage({
           {severity || entity ? t("countFiltered") : t("countTotal")}
         </p>
       </div>
+
+      {/* Primary-admin-only demo data reset */}
+      {isPrimaryAdmin && (
+        <div className="bg-card border border-red-200 rounded-2xl p-4 mb-6">
+          <h2 className="text-sm font-bold text-red-700 mb-1">
+            {t("resetDemoTitle")}
+          </h2>
+          <p className="text-xs text-muted mb-3">{t("resetDemoDesc")}</p>
+          <ResetDemoButton />
+        </div>
+      )}
 
       {/* فلاتر severity */}
       <div className="flex flex-wrap gap-2 mb-3">

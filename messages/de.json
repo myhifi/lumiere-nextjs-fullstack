@@ -666,7 +666,13 @@
       "entityReview": "Bewertung",
       "noChanges": "Keine Änderungen erkannt",
       "entitySetting": "Einstellung",
-      "entityOrder": "Bestellung"
+      "entityOrder": "Bestellung",
+      "resetDemoTitle": "Demo-Daten zurücksetzen",
+      "resetDemoDesc": "Kategorien, Gerichte und Tische auf den Ausgangszustand zurücksetzen und Demo-Aktivitäten (Bestellungen, Reservierungen, Bewertungen, Ankündigungen, Audit-Protokolle) löschen. Benutzerkonten bleiben erhalten.",
+      "resetDemoButton": "Demo-Daten zurücksetzen",
+      "resetDemoConfirm": "Alle Demo-Daten zurücksetzen? Aktuelle Bestellungen, Reservierungen, Bewertungen, Ankündigungen und Audit-Protokolle werden gelöscht und Standard-Menü, -Kategorien und -Tische wiederhergestellt. Benutzerkonten bleiben erhalten.",
+      "resetDemoSuccess": "Demo-Daten erfolgreich zurückgesetzt.",
+      "resetDemoError": "Zurücksetzen der Demo-Daten fehlgeschlagen. Prüfen Sie die Serverprotokolle."
     },
     "aiCopilot": {
   "title": "KI-Copilot",
@@ -763,7 +769,7 @@
     },
     "demoBanner": {
       "title": "Demo-Modus",
-      "message": "Sie befinden sich in einem Demo-Konto. Alle Änderungen (Hinzufügen, Bearbeiten, Löschen) werden alle 6 Stunden automatisch zurückgesetzt, um die Demo-Erfahrung zu erhalten."
+      "message": "Sie befinden sich in einem Demo-Konto. Änderungen können vom Hauptadministrator zurückgesetzt werden, um die Demo sauber zu halten."
     }    
   },
   "Help": {

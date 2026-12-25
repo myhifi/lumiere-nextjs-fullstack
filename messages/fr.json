@@ -665,7 +665,13 @@
       "entityReview": "Avis",
       "noChanges": "Aucun changement détecté",
       "entitySetting": "Paramètre",
-      "entityOrder": "Commande"
+      "entityOrder": "Commande",
+      "resetDemoTitle": "Réinitialiser les données de démo",
+      "resetDemoDesc": "Restaure les catégories, plats et tables par défaut et efface l'activité de démo (commandes, réservations, avis, annonces, journaux d'audit). Les comptes utilisateurs sont conservés.",
+      "resetDemoButton": "Réinitialiser les données de démo",
+      "resetDemoConfirm": "Réinitialiser toutes les données de démo ? Les commandes, réservations, avis, annonces et journaux d'audit actuels seront supprimés et le menu, les catégories et les tables par défaut seront restaurés. Les comptes utilisateurs seront conservés.",
+      "resetDemoSuccess": "Données de démo réinitialisées avec succès.",
+      "resetDemoError": "Échec de la réinitialisation des données de démo. Vérifiez les journaux du serveur."
     },
     "aiCopilot": {
   "title": "Copilote IA",
@@ -762,7 +768,7 @@
     },
     "demoBanner": {
       "title": "Mode démo",
-      "message": "Vous consultez un compte de démonstration. Toutes les modifications (ajout, édition, suppression) sont automatiquement réinitialisées toutes les 6 heures pour préserver l'expérience de démonstration."
+      "message": "Vous consultez un compte de démonstration. L'administrateur principal peut réinitialiser vos modifications pour garder la démo propre."
     }    
   },
   "Help": {

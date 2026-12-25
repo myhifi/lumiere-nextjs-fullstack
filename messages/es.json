@@ -665,7 +665,13 @@
       "entityReview": "Opinión",
       "noChanges": "No se detectaron cambios",
       "entitySetting": "Configuración",
-      "entityOrder": "Pedido"
+      "entityOrder": "Pedido",
+      "resetDemoTitle": "Restablecer datos de demostración",
+      "resetDemoDesc": "Restaura categorías, platos y mesas predeterminados y borra la actividad de demostración (pedidos, reservas, opiniones, anuncios, registros de auditoría). Las cuentas de usuario se conservan.",
+      "resetDemoButton": "Restablecer datos de demostración",
+      "resetDemoConfirm": "¿Restablecer todos los datos de demostración? Se eliminarán los pedidos, reservas, opiniones, anuncios y registros de auditoría actuales y se restaurarán el menú, las categorías y las mesas predeterminados. Las cuentas de usuario se conservarán.",
+      "resetDemoSuccess": "Datos de demostración restablecidos correctamente.",
+      "resetDemoError": "No se pudieron restablecer los datos de demostración. Revisa los registros del servidor."
     },
     "aiCopilot": {
   "title": "Copiloto de IA",
@@ -762,7 +768,7 @@
     },
     "demoBanner": {
       "title": "Modo demo",
-      "message": "Estás navegando con una cuenta de demostración. Todos los cambios (añadir, editar, eliminar) se restablecen automáticamente cada 6 horas para preservar la experiencia de demostración."
+      "message": "Estás navegando con una cuenta de demostración. El administrador principal puede restablecer tus cambios para mantener la demo limpia."
     }    
   },
   "Help": {

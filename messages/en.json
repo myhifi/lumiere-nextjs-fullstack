@@ -666,7 +666,13 @@
       "entityReview": "Review",
       "noChanges": "No changes detected",
       "entitySetting": "Setting",
-      "entityOrder": "Order"
+      "entityOrder": "Order",
+      "resetDemoTitle": "Reset Demo Data",
+      "resetDemoDesc": "Restore categories, menu items, tables, and clear demo activity (orders, reservations, reviews, announcements, audit logs). User accounts are kept intact.",
+      "resetDemoButton": "Reset Demo Data",
+      "resetDemoConfirm": "Reset all demo data? This will delete current orders, reservations, reviews, announcements, audit logs, and restore default menu, categories, and tables. User accounts will be preserved.",
+      "resetDemoSuccess": "Demo data reset successfully.",
+      "resetDemoError": "Failed to reset demo data. Check server logs."
     },
     "aiCopilot": {
       "title": "AI Co-Pilot",
@@ -763,7 +769,7 @@
     },
     "demoBanner": {
       "title": "Demo Mode",
-      "message": "You are browsing a demo account. All changes (add, edit, delete) are automatically reset every 6 hours to preserve the demo experience."
+      "message": "You are browsing a demo account. Changes you make may be reset by the main administrator to keep the demo clean."
     }
   },
   "Help": {
